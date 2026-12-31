@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+ * Smart-Vyapari design system
+ * Deep teal (trust & clarity) + crisp slate neutrals + emerald/amber accents.
+ * Lightweight CSS animations automatically respect prefers-reduced-motion.
+ * ------------------------------------------------------------------------- */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+  --color-brand-950: #042f2e;
+
+  --radius-xl: 0.875rem;
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 4px 12px -2px rgb(15 23 42 / 0.05);
+  --shadow-elevated: 0 10px 25px -5px rgb(15 23 42 / 0.08), 0 4px 10px -4px rgb(15 23 42 / 0.04);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    min-height: 100dvh;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+/* Lightweight business-grade motion primitives */
+@keyframes sv-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sv-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes sv-bar-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.84);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sv-gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes sv-dot-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.sv-fade-up {
+  animation: sv-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sv-float {
+  animation: sv-float 5.5s ease-in-out infinite;
+}
+
+.sv-float-delayed {
+  animation: sv-float 6.5s ease-in-out 1.2s infinite;
+}
+
+.sv-bar-pulse {
+  transform-origin: bottom;
+  animation: sv-bar-pulse 3.6s ease-in-out infinite;
+}
+
+.sv-gradient-pan {
+  background-size: 200% 200%;
+  animation: sv-gradient-pan 14s ease infinite;
+}
+
+.sv-dot-ping {
+  animation: sv-dot-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-fade-up,
+  .sv-float,
+  .sv-float-delayed,
+  .sv-bar-pulse,
+  .sv-gradient-pan,
+  .sv-dot-ping {
+    animation: none !important;
+  }
+}
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
